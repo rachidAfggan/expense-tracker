@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import ExpenseForm from './components/ExpenseForm'
 import ExpenseList from './components/ExpenseList'
+import CategorySummary from './components/CategorySummary'
 
 const STORAGE_KEY = 'expenses'
 
@@ -52,6 +53,7 @@ export default function App() {
             Clear all
           </button>
         )}
+        <CategorySummary expenses={expenses} />
         <p className="total">
           Total: <strong>${total.toFixed(2)}</strong>
         </p>
