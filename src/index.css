@@ -181,3 +181,26 @@ h1 {
 .clear-btn:hover {
   background: #fee2e2;
 }
+
+.category-summary {
+  margin-top: 1.25rem;
+}
+
+.category-summary h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  color: var(--muted, #6b7280);
+}
+
+.category-summary ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.category-summary li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--border);
+}
