@@ -16,6 +16,7 @@ function loadExpenses() {
 
 export default function App() {
   const [expenses, setExpenses] = useState(loadExpenses)
+  const [categoryFilter, setCategoryFilter] = useState('All')
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(expenses))
@@ -36,7 +37,11 @@ export default function App() {
     }
   }
 
-  const total = expenses.reduce((sum, expense) => sum + expense.amount, 0)
+  const categories = [...new Set(expenses.map((expense) => expense.category))].sort()
+  const visibleExpenses = categoryFilter === 'All'
+    ? expenses
+    : expenses.filter((expense) => expense.category === categoryFilter)
+  const total = visibleExpenses.reduce((sum, expense) => sum + expense.amount, 0)
 
   return (
     <main>
@@ -47,15 +52,24 @@ export default function App() {
       </section>
       <section className="card">
         <h2>Your expenses</h2>
-        <ExpenseList expenses={expenses} onDelete={handleDelete} />
+        <div className="expense-filter">
+          <label htmlFor="category-filter">Filter by category</label>
+          <select id="category-filter" value={categoryFilter} onChange={(event) => setCategoryFilter(event.target.value)}>
+            <option value="All">All categories</option>
+            {[...new Set([...categories, ...(categoryFilter === 'All' ? [] : [categoryFilter])])].map((category) => (
+              <option key={category} value={category}>{category}</option>
+            ))}
+          </select>
+        </div>
+        <ExpenseList expenses={visibleExpenses} onDelete={handleDelete} isFiltered={categoryFilter !== 'All'} />
         {expenses.length > 0 && (
           <button className="clear-btn" onClick={handleClearAll}>
-            Clear all
+            Clear all expenses
           </button>
         )}
-        <CategorySummary expenses={expenses} />
+        <CategorySummary expenses={visibleExpenses} />
         <p className="total">
-          Total: <strong>${total.toFixed(2)}</strong>
+          {categoryFilter === 'All' ? 'Total' : 'Filtered total'}: <strong>${total.toFixed(2)}</strong>
         </p>
       </section>
     </main>
