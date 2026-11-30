@@ -204,3 +204,8 @@ h1 {
   padding: 0.4rem 0;
   border-bottom: 1px solid var(--border);
 }
+
+.expense-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 1rem; }
+.expense-filter label { font-size: 0.9rem; color: var(--muted); }
+.expense-filter select { max-width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: 8px; background: white; font: inherit; }
+.expense-filter select:focus { outline: 2px solid var(--primary); outline-offset: 2px; }
