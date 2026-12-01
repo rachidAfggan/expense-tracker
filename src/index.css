@@ -209,3 +209,12 @@ h1 {
 .expense-filter label { font-size: 0.9rem; color: var(--muted); }
 .expense-filter select { max-width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: 8px; background: white; font: inherit; }
 .expense-filter select:focus { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+.expense-filter input, .expense-filter button {
+  max-width: 100%; padding: 0.5rem; border: 1px solid var(--border);
+  border-radius: 8px; background: white; color: var(--text); font: inherit;
+}
+.expense-filter button { color: var(--primary); cursor: pointer; }
+.expense-filter input:focus, .expense-filter button:focus {
+  outline: 2px solid var(--primary); outline-offset: 2px;
+}
