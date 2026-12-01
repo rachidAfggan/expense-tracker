@@ -17,6 +17,7 @@ function loadExpenses() {
 export default function App() {
   const [expenses, setExpenses] = useState(loadExpenses)
   const [categoryFilter, setCategoryFilter] = useState('All')
+  const [monthFilter, setMonthFilter] = useState('')
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(expenses))
@@ -38,9 +39,12 @@ export default function App() {
   }
 
   const categories = [...new Set(expenses.map((expense) => expense.category))].sort()
-  const visibleExpenses = categoryFilter === 'All'
-    ? expenses
-    : expenses.filter((expense) => expense.category === categoryFilter)
+  const isFiltered = categoryFilter !== 'All' || monthFilter !== ''
+  const visibleExpenses = expenses.filter((expense) => {
+    const matchesCategory = categoryFilter === 'All' || expense.category === categoryFilter
+    const matchesMonth = monthFilter === '' || expense.date.slice(0, 7) === monthFilter
+    return matchesCategory && matchesMonth
+  })
   const total = visibleExpenses.reduce((sum, expense) => sum + expense.amount, 0)
 
   return (
@@ -61,7 +65,16 @@ export default function App() {
             ))}
           </select>
         </div>
-        <ExpenseList expenses={visibleExpenses} onDelete={handleDelete} isFiltered={categoryFilter !== 'All'} />
+        <div className="expense-filter">
+          <label htmlFor="month-filter">Filter by month</label>
+          <input id="month-filter" type="month" value={monthFilter} onChange={(event) => setMonthFilter(event.target.value)} />
+          {isFiltered && (
+            <button type="button" onClick={() => { setCategoryFilter('All'); setMonthFilter('') }}>
+              Reset filters
+            </button>
+          )}
+        </div>
+        <ExpenseList expenses={visibleExpenses} onDelete={handleDelete} isFiltered={isFiltered} />
         {expenses.length > 0 && (
           <button className="clear-btn" onClick={handleClearAll}>
             Clear all expenses
@@ -69,7 +82,7 @@ export default function App() {
         )}
         <CategorySummary expenses={visibleExpenses} />
         <p className="total">
-          {categoryFilter === 'All' ? 'Total' : 'Filtered total'}: <strong>${total.toFixed(2)}</strong>
+          {isFiltered ? 'Filtered total' : 'Total'}: <strong>${total.toFixed(2)}</strong>
         </p>
       </section>
     </main>
