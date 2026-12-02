@@ -18,6 +18,7 @@ export default function App() {
   const [expenses, setExpenses] = useState(loadExpenses)
   const [categoryFilter, setCategoryFilter] = useState('All')
   const [monthFilter, setMonthFilter] = useState('')
+  const [sortBy, setSortBy] = useState('added')
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(expenses))
@@ -44,6 +45,13 @@ export default function App() {
     const matchesCategory = categoryFilter === 'All' || expense.category === categoryFilter
     const matchesMonth = monthFilter === '' || expense.date.slice(0, 7) === monthFilter
     return matchesCategory && matchesMonth
+  })
+  const sortedExpenses = [...visibleExpenses].sort((a, b) => {
+    if (sortBy === 'date-desc') return b.date.localeCompare(a.date)
+    if (sortBy === 'date-asc') return a.date.localeCompare(b.date)
+    if (sortBy === 'amount-desc') return b.amount - a.amount
+    if (sortBy === 'amount-asc') return a.amount - b.amount
+    return 0
   })
   const total = visibleExpenses.reduce((sum, expense) => sum + expense.amount, 0)
 
@@ -74,7 +82,17 @@ export default function App() {
             </button>
           )}
         </div>
-        <ExpenseList expenses={visibleExpenses} onDelete={handleDelete} isFiltered={isFiltered} />
+        <div className="expense-filter">
+          <label htmlFor="sort-by">Sort by</label>
+          <select id="sort-by" value={sortBy} onChange={(event) => setSortBy(event.target.value)}>
+            <option value="added">Recently added</option>
+            <option value="date-desc">Date: newest first</option>
+            <option value="date-asc">Date: oldest first</option>
+            <option value="amount-desc">Amount: highest first</option>
+            <option value="amount-asc">Amount: lowest first</option>
+          </select>
+        </div>
+        <ExpenseList expenses={sortedExpenses} onDelete={handleDelete} isFiltered={isFiltered} />
         {expenses.length > 0 && (
           <button className="clear-btn" onClick={handleClearAll}>
             Clear all expenses
