@@ -218,3 +218,19 @@ h1 {
 .expense-filter input:focus, .expense-filter button:focus {
   outline: 2px solid var(--primary); outline-offset: 2px;
 }
+
+.export-btn {
+  margin-top: 1rem;
+  margin-right: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  color: #4338ca;
+  background: transparent;
+  border: 1px solid #a5b4fc;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.export-btn:hover {
+  background: #eef2ff;
+}
