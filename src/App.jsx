@@ -53,6 +53,20 @@ export default function App() {
     if (sortBy === 'amount-asc') return a.amount - b.amount
     return 0
   })
+  function handleExport() {
+    const escape = (value) => `"${String(value).replace(/"/g, '""')}"`
+    const rows = [['Date', 'Title', 'Category', 'Amount']].concat(
+      sortedExpenses.map((expense) => [expense.date, expense.title, expense.category, expense.amount.toFixed(2)])
+    )
+    const csv = rows.map((row) => row.map(escape).join(',')).join('\n')
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }))
+    const link = document.createElement('a')
+    link.href = url
+    link.download = 'expenses.csv'
+    link.click()
+    URL.revokeObjectURL(url)
+  }
+
   const total = visibleExpenses.reduce((sum, expense) => sum + expense.amount, 0)
 
   return (
@@ -93,6 +107,11 @@ export default function App() {
           </select>
         </div>
         <ExpenseList expenses={sortedExpenses} onDelete={handleDelete} isFiltered={isFiltered} />
+        {sortedExpenses.length > 0 && (
+          <button type="button" className="export-btn" onClick={handleExport}>
+            Export CSV
+          </button>
+        )}
         {expenses.length > 0 && (
           <button className="clear-btn" onClick={handleClearAll}>
             Clear all expenses
