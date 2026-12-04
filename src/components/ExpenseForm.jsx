@@ -7,10 +7,21 @@ export default function ExpenseForm({ onAdd }) {
   const [amount, setAmount] = useState('')
   const [category, setCategory] = useState(CATEGORIES[0])
   const [date, setDate] = useState(new Date().toISOString().slice(0, 10))
+  const [error, setError] = useState('')
 
   function handleSubmit(event) {
     event.preventDefault()
-    onAdd({ title, amount: Number(amount), category, date })
+    const cleanTitle = title.trim()
+    if (!cleanTitle) {
+      setError('Please enter what you bought.')
+      return
+    }
+    if (!(Number(amount) > 0)) {
+      setError('Amount must be greater than 0.')
+      return
+    }
+    setError('')
+    onAdd({ title: cleanTitle, amount: Number(amount), category, date })
     setTitle('')
     setAmount('')
   }
@@ -41,6 +52,11 @@ export default function ExpenseForm({ onAdd }) {
         ))}
       </select>
       <input type="date" value={date} onChange={(e) => setDate(e.target.value)} required />
+      {error && (
+        <p className="form-error" role="alert">
+          {error}
+        </p>
+      )}
       <button type="submit">Add expense</button>
     </form>
   )
