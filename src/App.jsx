@@ -106,6 +106,11 @@ export default function App() {
             <option value="amount-asc">Amount: lowest first</option>
           </select>
         </div>
+        {isFiltered && (
+          <p className="result-count">
+            Showing {sortedExpenses.length} of {expenses.length} expenses
+          </p>
+        )}
         <ExpenseList expenses={sortedExpenses} onDelete={handleDelete} isFiltered={isFiltered} />
         {sortedExpenses.length > 0 && (
           <button type="button" className="export-btn" onClick={handleExport}>
