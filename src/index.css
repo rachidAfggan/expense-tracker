@@ -241,3 +241,9 @@ h1 {
   color: #b91c1c;
   font-size: 0.9rem;
 }
+
+.result-count {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
