@@ -69,6 +69,10 @@ export default function App() {
 
   const total = visibleExpenses.reduce((sum, expense) => sum + expense.amount, 0)
 
+  useEffect(() => {
+    document.title = expenses.length > 0 ? `Expense Tracker (${expenses.length})` : 'Expense Tracker'
+  }, [expenses.length])
+
   return (
     <main>
       <h1>Expense Tracker</h1>
