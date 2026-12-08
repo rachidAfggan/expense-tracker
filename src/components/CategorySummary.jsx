@@ -9,6 +9,7 @@ export default function CategorySummary({ expenses }) {
   }
 
   const rows = Object.entries(totals).sort((a, b) => b[1] - a[1])
+  const grandTotal = rows.reduce((sum, [, amount]) => sum + amount, 0)
 
   return (
     <div className="category-summary">
@@ -16,7 +17,7 @@ export default function CategorySummary({ expenses }) {
       <ul>
         {rows.map(([category, amount]) => (
           <li key={category}>
-            <span>{category}</span>
+            <span>{category} ({Math.round((amount / grandTotal) * 100)}%)</span>
             <strong>${amount.toFixed(2)}</strong>
           </li>
         ))}
