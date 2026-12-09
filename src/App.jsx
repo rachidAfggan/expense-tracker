@@ -130,6 +130,9 @@ export default function App() {
         <p className="total">
           {isFiltered ? 'Filtered total' : 'Total'}: <strong>${total.toFixed(2)}</strong>
         </p>
+        {visibleExpenses.length > 0 && (
+          <p className="result-count">Average per expense: ${(total / visibleExpenses.length).toFixed(2)}</p>
+        )}
       </section>
     </main>
   )
