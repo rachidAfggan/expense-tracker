@@ -15,12 +15,20 @@ export default function CategorySummary({ expenses }) {
     <div className="category-summary">
       <h3>By category</h3>
       <ul>
-        {rows.map(([category, amount]) => (
-          <li key={category}>
-            <span>{category} ({Math.round((amount / grandTotal) * 100)}%)</span>
-            <strong>${amount.toFixed(2)}</strong>
-          </li>
-        ))}
+        {rows.map(([category, amount]) => {
+          const share = grandTotal > 0 ? (amount / grandTotal) * 100 : 0
+
+          return (
+            <li key={category} style={{ flexWrap: 'wrap', gap: '0.25rem 0.5rem' }}>
+              <span>{category} ({Math.round(share)}%)</span>
+              <strong>${amount.toFixed(2)}</strong>
+              <svg aria-hidden="true" width="100%" height="6">
+                <rect width="100%" height="6" rx="3" fill="var(--border)" />
+                <rect width={`${share}%`} height="6" rx="3" fill="var(--primary)" />
+              </svg>
+            </li>
+          )
+        })}
       </ul>
     </div>
   )
